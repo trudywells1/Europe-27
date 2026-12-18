@@ -856,6 +856,18 @@
       .glance-table tr.country-row td { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .booking-card { break-inside: avoid; page-break-inside: avoid; }
     }
+  
+    .country-banner.has-photo { background-size: cover; min-height: 220px; display: flex; flex-direction: column; justify-content: flex-end; text-shadow: 0 2px 10px rgba(0,0,0,.45); }
+    @media (min-width: 700px) { .country-banner.has-photo { min-height: 300px; } }
+    .card-photo { margin: -4px 0 14px; position: relative; border-radius: 10px; overflow: hidden; }
+    .card-photo img { display: block; width: 100%; height: 200px; object-fit: cover; }
+    @media (min-width: 700px) { .card-photo img { height: 260px; } }
+    .card-photo figcaption, .photo-grid figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 12px 8px; font-size: 12px; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.6)); }
+    .photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 4px 0 14px; }
+    @media (min-width: 700px) { .photo-grid { grid-template-columns: repeat(3, 1fr); } }
+    .photo-grid figure { margin: 0; position: relative; border-radius: 8px; overflow: hidden; }
+    .photo-grid img { display: block; width: 100%; height: 130px; object-fit: cover; }
+    @media print { .country-banner.has-photo { min-height: 160px; } .card-photo img { height: 160px; } }
   </style>
 </head>
 <body>
@@ -1125,7 +1137,7 @@
     <h2 class="section-title">Where We're Staying</h2>
     <p class="section-subtitle">Tap 📍 for the map, 📋 to copy the confirmation number, or 🎫 to open the booking.</p>
     <div class="country-group">
-      <div class="country-banner">
+      <div class="country-banner has-photo" style="background-image:linear-gradient(180deg,rgba(9,29,53,.15) 0%,rgba(9,29,53,.85) 100%),url('images/2027/Milano.jpg');background-position:50% 45%;">
         <div class="cb-phase">Phase I · Milan</div>
         <div class="cb-country">🇮🇹 Italy</div>
         <div class="cb-dates">5 – 6 July 2027</div>
@@ -1137,7 +1149,7 @@
       </div>
     </div>
     <div class="country-group">
-      <div class="country-banner">
+      <div class="country-banner has-photo" style="background-image:linear-gradient(180deg,rgba(9,29,53,.15) 0%,rgba(9,29,53,.85) 100%),url('images/2027/Santorini.jpg');background-position:50% 40%;">
         <div class="cb-phase">Phase II · Santorini · Folegandros · Milos</div>
         <div class="cb-country">🇬🇷 Greece</div>
         <div class="cb-dates">6 – 18 July 2027</div>
@@ -1149,34 +1161,38 @@
         <div class="warn-box" style="margin-top:10px;"><strong>⚠️ Still shows 1 adult</strong>The updated confirmation lists both names but still says "Number of guests: 1 adult". Change the number of guests to 2 on Booking.com, or message the hotel to confirm.</div>
       </div>
       <div class="booking-card" id="stay-folegandros">
+        <figure class="card-photo"><img src="images/2027/Folegandros.jpg" alt="Chora, Folegandros" loading="lazy" style="object-position:50% 70%"><figcaption>Chora, Folegandros</figcaption></figure>
         <h4>🇬🇷 Folegandros — Chora Resort Hotel &amp; Spa <span class="badge badge-green">Booked</span></h4>
         <div class="info-grid"><div class="info-row-label">Dates</div><div class="info-row-value">Wed 7 Jul → Mon 12 Jul · 5 nights</div><div class="info-row-label">Address</div><div class="info-row-value">Chora, Folegandros <a href="https://maps.google.com/?q=Chora+Resort+Hotel+Folegandros" class="map-link" target="_blank">📍</a></div><div class="info-row-label">Room</div><div class="info-row-value">Superior Double Room, Pool View · private hot tub · terrace · breakfast included</div><div class="info-row-label">Check-in / out</div><div class="info-row-value">Check-in 3:00–11:30 PM · check-out 8:00–11:00 AM</div><div class="info-row-label">Confirmation</div><div class="info-row-value">6112.213.516 <button class="copy-ref" data-ref="6112.213.516">📋</button> · Booking.com</div><div class="info-row-label">Price</div><div class="info-row-value">€1,525 (approx. AUD $2,420) · charged in the 21 days before arrival</div><div class="info-row-label">Cancellation</div><div class="info-row-value">Free cancellation until <strong>15 Jun 2027</strong> · then €1,475 · dates can't be changed</div><div class="info-row-label">Contact</div><div class="info-row-value">+30 21 0894 0811</div><div class="info-row-label">Booking</div><div class="info-row-value"><a href="https://drive.google.com/file/d/1H9r3hjca_tvmxFqok-t9VNK99RHCWwuc/view?usp=share_link" target="_blank" style="color:var(--navy);font-weight:700;">🎫 View Booking (PDF)</a></div><div class="info-row-label">Port Transfer</div><div class="info-row-value"><a href="https://drive.google.com/file/d/1YhIPe5OZreWLU8XbIOFWBnctMX4xohz6/view?usp=share_link" target="_blank" style="color:var(--navy);font-weight:700;">🚐 Transfer details (PDF)</a></div></div>
         <div class="note-box" style="margin-top:10px;">🚐 <strong>Free port transfer</strong> — email the hotel your ferry name and arrival time 1–2 days before you arrive.</div>
       </div>
       <div class="booking-card" id="stay-milos">
+        <figure class="card-photo"><img src="images/2027/Milos.jpg" alt="Firopotamos, Milos" loading="lazy" style="object-position:50% 50%"><figcaption>Firopotamos, Milos</figcaption></figure>
         <h4>🇬🇷 Milos — Captain Zeppos &amp; Ideal Vacations — Azimuth House 1 <span class="badge badge-green">Booked</span></h4>
         <div class="info-grid"><div class="info-row-label">Dates</div><div class="info-row-value">Mon 12 Jul → Sun 18 Jul · 6 nights</div><div class="info-row-label">Address</div><div class="info-row-value">Pollonia, Milos <a href="https://maps.google.com/?q=Captain+Zeppos+Pollonia+Milos" class="map-link" target="_blank">📍</a></div><div class="info-row-label">Room</div><div class="info-row-value">Azimuth House 1 · room only</div><div class="info-row-label">Guests</div><div class="info-row-value">Bruce, Trudy, Lucas &amp; Chloe</div><div class="info-row-label">Check-in / out</div><div class="info-row-value">Check-in from 3:00 PM · check-out by 11:00 AM</div><div class="info-row-label">Confirmation</div><div class="info-row-value">PMS002534880 <button class="copy-ref" data-ref="PMS002534880">📋</button> · Direct</div><div class="info-row-label">Price</div><div class="info-row-value">€3,012 total · €900 deposit paid · <strong>balance €2,112 in cash on arrival</strong></div><div class="info-row-label">Cancellation</div><div class="info-row-value">Deposit refundable up to 90 days before arrival (by about 13 Apr 2027) · dates and guest numbers can't be changed once paid</div><div class="info-row-label">Contact</div><div class="info-row-value">+30 694 820 1088 · info@captainzeppos.com</div><div class="info-row-label">Booking</div><div class="info-row-value"><a href="https://drive.google.com/file/d/1NQiMF_N-UBVRDEoRNvEhP2tg717Z3MN_/view?usp=share_link" target="_blank" style="color:var(--navy);font-weight:700;">🎫 View Booking (PDF)</a></div></div>
         <div class="note-box" style="margin-top:10px;">💶 Bring €2,112 cash for the balance. Let them know your arrival time in advance.</div>
       </div>
     </div>
     <div class="country-group">
-      <div class="country-banner">
+      <div class="country-banner has-photo" style="background-image:linear-gradient(180deg,rgba(9,29,53,.15) 0%,rgba(9,29,53,.85) 100%),url('images/2027/Cadaques.jpg');background-position:50% 55%;">
         <div class="cb-phase">Phase III · Girona · Costa Brava · Barcelona</div>
         <div class="cb-country">🇪🇸 Spain</div>
         <div class="cb-dates">18 July – 1 August 2027</div>
       </div>
       <div class="booking-card" style="border-left:4px solid var(--gold);">
         <h4>🚴 Girona &amp; Costa Brava Self-Guided Cycling Tour <span class="badge badge-gold">Being Finalised</span></h4>
+        <div class="photo-grid"><figure><img src="images/2027/Girona.jpg" alt="Girona" loading="lazy"><figcaption>Girona</figcaption></figure><figure><img src="images/2027/Roses.jpg" alt="Roses" loading="lazy"><figcaption>Roses</figcaption></figure><figure><img src="images/2027/Cadaques.jpg" alt="Cadaqués" loading="lazy"><figcaption>Cadaqués</figcaption></figure><figure><img src="images/2027/Calella.jpg" alt="Calella de Palafrugell" loading="lazy"><figcaption>Calella de Palafrugell</figcaption></figure><figure><img src="images/2027/Platja-dAro.jpg" alt="Platja d'Aro" loading="lazy"><figcaption>Platja d'Aro</figcaption></figure><figure><img src="images/2027/Torroella.jpg" alt="Torroella de Montgrí" loading="lazy"><figcaption>Torroella de Montgrí</figcaption></figure></div>
         <div class="info-grid"><div class="info-row-label">Dates</div><div class="info-row-value">Girona night Sun 18 Jul · cycling Mon 19 – Fri 30 Jul</div><div class="info-row-label">Start</div><div class="info-row-value">Girona</div><div class="info-row-label">Status</div><div class="info-row-value">⏳ Details to be added once confirmed</div></div>
       </div>
       <div class="booking-card" id="stay-barcelona">
+        <figure class="card-photo"><img src="images/2027/Barcelona.jpg" alt="Tibidabo, Barcelona" loading="lazy" style="object-position:50% 40%"><figcaption>Tibidabo, Barcelona</figcaption></figure>
         <h4>🇪🇸 Barcelona — Catalonia Born <span class="badge badge-green">Booked</span></h4>
         <div class="info-grid"><div class="info-row-label">Dates</div><div class="info-row-value">Fri 30 Jul → Sun 1 Aug · 2 nights</div><div class="info-row-label">Address</div><div class="info-row-value">Rec Comtal 16–18, Ciutat Vella, Barcelona <a href="https://maps.google.com/?q=Catalonia+Born+Barcelona" class="map-link" target="_blank">📍</a></div><div class="info-row-label">Room</div><div class="info-row-value">Double Room (1 double bed requested) · no meals</div><div class="info-row-label">Check-in / out</div><div class="info-row-value">Check-in from 3:00 PM · check-out by 12:00 PM</div><div class="info-row-label">Confirmation</div><div class="info-row-value">6348.448.381 <button class="copy-ref" data-ref="6348.448.381">📋</button> · Booking.com</div><div class="info-row-label">Price</div><div class="info-row-value">€426.96 incl. city tax · pay at property</div><div class="info-row-label">Cancellation</div><div class="info-row-value">Free cancellation until <strong>27 Jul 2027</strong> · then €195</div><div class="info-row-label">Contact</div><div class="info-row-value">+34 932 68 86 00</div><div class="info-row-label">Booking</div><div class="info-row-value"><a href="https://drive.google.com/file/d/1ogvUWmC9B1-r0zoLz0118VANdISCWrHN/view?usp=share_link" target="_blank" style="color:var(--navy);font-weight:700;">🎫 View Booking (PDF)</a></div></div>
         <div class="warn-box" style="margin-top:10px;"><strong>⚠️ Early departure 1 Aug</strong>TAP check-in closes 5:15 AM at Barcelona airport. Book a taxi for about 4:00 AM.</div>
       </div>
     </div>
     <div class="country-group">
-      <div class="country-banner">
+      <div class="country-banner has-photo" style="background-image:linear-gradient(180deg,rgba(9,29,53,.15) 0%,rgba(9,29,53,.85) 100%),url('images/2027/Madeira.jpg');background-position:50% 50%;">
         <div class="cb-phase">Phase IV · Madeira — Ponta do Sol · Funchal</div>
         <div class="cb-country">🇵🇹 Portugal</div>
         <div class="cb-dates">1 – 7 August 2027</div>
@@ -1197,7 +1213,7 @@
       </div>
     </div>
     <div class="country-group">
-      <div class="country-banner">
+      <div class="country-banner has-photo" style="background-image:linear-gradient(180deg,rgba(9,29,53,.15) 0%,rgba(9,29,53,.85) 100%),url('images/2027/Bordeaux.jpg');background-position:50% 55%;">
         <div class="cb-phase">Phase V · Bordeaux</div>
         <div class="cb-country">🇫🇷 France</div>
         <div class="cb-dates">7 – 11 August 2027</div>
@@ -1209,7 +1225,7 @@
       </div>
     </div>
     <div class="country-group">
-      <div class="country-banner">
+      <div class="country-banner has-photo" style="background-image:linear-gradient(180deg,rgba(9,29,53,.15) 0%,rgba(9,29,53,.85) 100%),url('images/2027/San-Sebastian.jpg');background-position:50% 50%;">
         <div class="cb-phase">Phase VI · San Sebastián</div>
         <div class="cb-country">🇪🇸 Spain</div>
         <div class="cb-dates">11 – 16 August 2027</div>
@@ -1221,7 +1237,7 @@
       </div>
     </div>
     <div class="country-group">
-      <div class="country-banner">
+      <div class="country-banner has-photo" style="background-image:linear-gradient(180deg,rgba(9,29,53,.15) 0%,rgba(9,29,53,.85) 100%),url('images/2027/Vernazza.jpg');background-position:50% 55%;">
         <div class="cb-phase">Phase VII · Santa Margherita · Vernazza · Lake Garda · Verona</div>
         <div class="cb-country">🇮🇹 Italy</div>
         <div class="cb-dates">16 – 30 August 2027</div>
@@ -1236,16 +1252,18 @@
         <div class="note-box" style="margin-top:10px;">ℹ️ Let them know your arrival time in advance.</div>
       </div>
       <div class="booking-card" id="stay-bardolino">
+        <figure class="card-photo"><img src="images/2027/Lake-Garda.jpg" alt="Lake Garda" loading="lazy" style="object-position:50% 50%"><figcaption>Lake Garda</figcaption></figure>
         <h4>🇮🇹 Bardolino, Lake Garda — Kriss Internazionale Hotel <span class="badge badge-green">Booked</span></h4>
         <div class="info-grid"><div class="info-row-label">Dates</div><div class="info-row-value">Tue 24 Aug → Sat 28 Aug · 4 nights</div><div class="info-row-label">Address</div><div class="info-row-value">Lungolago Cipriani 3, Bardolino <a href="https://maps.google.com/?q=Kriss+Internazionale+Hotel+Bardolino" class="map-link" target="_blank">📍</a></div><div class="info-row-label">Room</div><div class="info-row-value">Deluxe Double with Balcony &amp; Lake View · extra-large bed</div><div class="info-row-label">Check-in / out</div><div class="info-row-value">Check-in from 2:00 PM · check-out 7:30–11:00 AM</div><div class="info-row-label">Confirmation</div><div class="info-row-value">6261.672.713 <button class="copy-ref" data-ref="6261.672.713">📋</button> · Booking.com</div><div class="info-row-label">Price</div><div class="info-row-value">€1,620.80 incl. city tax · pay at property</div><div class="info-row-label">Cancellation</div><div class="info-row-value">Free cancellation until <strong>16 Aug 2027</strong> · then €1,604.80</div><div class="info-row-label">Contact</div><div class="info-row-value">+39 045 621 2433</div><div class="info-row-label">Booking</div><div class="info-row-value"><a href="https://drive.google.com/file/d/1ti7aCBHIhGKs-KVDmyCpcqXGX6uiWLqu/view?usp=share_link" target="_blank" style="color:var(--navy);font-weight:700;">🎫 View Booking (PDF)</a></div></div>
       </div>
       <div class="booking-card" id="stay-verona">
+        <figure class="card-photo"><img src="images/2027/Verona.jpg" alt="Ponte Pietra, Verona" loading="lazy" style="object-position:50% 50%"><figcaption>Ponte Pietra, Verona</figcaption></figure>
         <h4>🇮🇹 Verona — Opera Relais de Charme Aparthotel <span class="badge badge-green">Booked</span></h4>
         <div class="info-grid"><div class="info-row-label">Dates</div><div class="info-row-value">Sat 28 Aug → Mon 30 Aug · 2 nights</div><div class="info-row-label">Address</div><div class="info-row-value">Via Valerio Catullo 1, Verona <a href="https://maps.google.com/?q=Opera+Relais+de+Charme+Verona" class="map-link" target="_blank">📍</a></div><div class="info-row-label">Room</div><div class="info-row-value">Standard Studio · kitchenette</div><div class="info-row-label">Check-in / out</div><div class="info-row-value">Check-in from 3:30 PM · check-out by 10:30 AM</div><div class="info-row-label">Confirmation</div><div class="info-row-value">6954.345.318 <button class="copy-ref" data-ref="6954.345.318">📋</button> · Booking.com</div><div class="info-row-label">Price</div><div class="info-row-value">€546.80 incl. city tax · pay during stay</div><div class="info-row-label">Cancellation</div><div class="info-row-value">Free cancellation until <strong>22 Aug 2027</strong> · then €532.80</div><div class="info-row-label">Contact</div><div class="info-row-value">+39 045 570 6614</div><div class="info-row-label">Booking</div><div class="info-row-value"><a href="https://drive.google.com/file/d/1P3q9LtmZV62xPR47wOc7hGJJ4jXZuFb8/view?usp=share_link" target="_blank" style="color:var(--navy);font-weight:700;">🎫 View Booking (PDF)</a></div></div>
       </div>
     </div>
     <div class="country-group">
-      <div class="country-banner">
+      <div class="country-banner has-photo" style="background-image:linear-gradient(180deg,rgba(9,29,53,.15) 0%,rgba(9,29,53,.85) 100%),url('images/2027/Lake-Eibsee.jpg');background-position:50% 45%;">
         <div class="cb-phase">Phase VIII · Garmisch-Partenkirchen · Munich</div>
         <div class="cb-country">🇩🇪 Germany</div>
         <div class="cb-dates">30 August – 9 September 2027</div>
@@ -1256,6 +1274,7 @@
         <div class="warn-box" style="margin-top:10px;"><strong>⚠️ Before arrival</strong>1) Complete the online guest registration (link in the arrival letter). 2) Pay the tourist tax (€3 pp/night) by bank transfer at least 14 days before. 3) The key-safe code appears in your guest folder 2 days before. 4) Email them your address for the guest-folder login.</div>
       </div>
       <div class="booking-card" id="stay-munich">
+        <figure class="card-photo"><img src="images/2027/Munich.jpg" alt="Marienplatz, Munich" loading="lazy" style="object-position:50% 50%"><figcaption>Marienplatz, Munich</figcaption></figure>
         <h4>🇩🇪 Munich — Airbnb — Munich Retreat, Studio for Six <span class="badge badge-green">Booked</span></h4>
         <div class="info-grid"><div class="info-row-label">Dates</div><div class="info-row-value">Sat 4 Sep → Thu 9 Sep · 5 nights</div><div class="info-row-label">Address</div><div class="info-row-value">Thorwaldsenstraße 29C, Munich <a href="https://maps.google.com/?q=Thorwaldsenstrasse+29C+80335+Munich" class="map-link" target="_blank">📍</a></div><div class="info-row-label">Room</div><div class="info-row-value">Entire apartment · 2 bathrooms · A/C</div><div class="info-row-label">Guests</div><div class="info-row-value">Bruce, Trudy, Taylor &amp; Vince</div><div class="info-row-label">Check-in / out</div><div class="info-row-value">Check-in after 3:00 PM · check-out by 10:00 AM</div><div class="info-row-label">Confirmation</div><div class="info-row-value">HMYDBC5X4Z <button class="copy-ref" data-ref="HMYDBC5X4Z">📋</button> · Airbnb</div><div class="info-row-label">Price</div><div class="info-row-value">AUD $2,574.25 · <strong>charged to Amex on 22 Aug 2027</strong></div><div class="info-row-label">Cancellation</div><div class="info-row-value">Free cancellation before 3:00 PM on <strong>30 Aug 2027</strong> · partial refund after that</div><div class="info-row-label">Contact</div><div class="info-row-value">Host Nicole · +49 176 85968091</div><div class="info-row-label">Booking</div><div class="info-row-value"><a href="https://drive.google.com/file/d/1Fnmomj6JbnFhhS9MZix8LkfJBZPuzydb/view?usp=share_link" target="_blank" style="color:var(--navy);font-weight:700;">🎫 View Booking (PDF)</a></div></div>
         <div class="note-box" style="margin-top:10px;">✈️ Check out 9 Sep · EK50 leaves Munich at 3:40 PM.</div>
